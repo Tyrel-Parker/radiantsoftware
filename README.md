@@ -46,5 +46,5 @@ SMTP relay (Resend's free tier works; you already use it for the homelab).
 
 ## Before launch
 - [ ] Add the Newby-ginnings quote (commented-out `<figure class="quote">` block in the story section)
-- [ ] Confirm care plan prices, carry-over caps and the $1,800 example
+- [x] Confirm care plan prices, carry-over caps and the $1,800 example (deposit lives in the contract, not the site)
 - [ ] Send a test email to contact@radiantsoftware.dev
