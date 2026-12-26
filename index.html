@@ -6,7 +6,7 @@
   <title>Radiant Software · Tech help for small businesses and nonprofits</title>
   <meta name="claude:search" content="A one-page website for Radiant Software, a one-person technology consultancy for small businesses and nonprofits. Visitors read what services are offered, honest limits, a nonprofit case study, monthly support plans and how to get in touch. Warm sunrise illustration over mountains and a lake, orange and teal colours. Also called a freelancer or consultant landing page.">
   <meta name="description" content="Plain-English technology help for small businesses and nonprofits in North Idaho and beyond: websites, email, custom tools and moving off systems you don't control. Everything set up in your name.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://api.radiantsoftware.dev; form-action 'none'; base-uri 'none'">
   <meta property="og:title" content="Radiant Software">
   <meta property="og:description" content="Tech help for small businesses and nonprofits, set up so you own it.">
   <meta property="og:type" content="website">
@@ -32,7 +32,7 @@
         <a href="#story">A recent project</a>
         <a href="#pricing">Pricing</a>
         <a href="#about">About</a>
-        <a class="btn btn-small" href="#contact">Get in touch</a>
+        <a class="btn btn-small" href="mailto:contact@radiantsoftware.dev?subject=Hello%20from%20radiantsoftware.dev" data-contact>Get in touch</a>
       </nav>
     </div>
   </header>
@@ -57,7 +57,7 @@
           <h1>Technology that works for you, and that you own</h1>
           <p class="lede">I'm Tyrel, a software engineer in Coeur d'Alene. I help small organizations get their websites, email, records and day-to-day tools in order. I explain things in plain English, set everything up in your name, and stay honest about what's worth paying for.</p>
           <div class="hero-actions">
-            <a class="btn" href="#contact">Book a free 30-minute chat</a>
+            <a class="btn" href="mailto:contact@radiantsoftware.dev?subject=Hello%20from%20radiantsoftware.dev" data-contact>Book a free 30-minute chat</a>
             <a class="btn btn-ghost" href="#help">See what I can help with</a>
           </div>
         </div>
@@ -296,7 +296,8 @@
         <svg class="mark mark-big" viewBox="0 0 64 64" aria-hidden="true"><use href="#sun"/></svg>
         <h2>Let's talk about what's bugging you</h2>
         <p>Send a few sentences about your organization and what you'd like to fix. I'll reply within one business day to set up a free 30-minute chat.</p>
-        <a class="btn btn-light" href="mailto:contact@radiantsoftware.dev?subject=Hello%20from%20radiantsoftware.dev">contact@radiantsoftware.dev</a>
+        <a class="btn btn-light" href="mailto:contact@radiantsoftware.dev?subject=Hello%20from%20radiantsoftware.dev" data-contact>Send me a message</a>
+        <p class="contact-meta">Or email <a href="mailto:contact@radiantsoftware.dev?subject=Hello%20from%20radiantsoftware.dev">contact@radiantsoftware.dev</a> directly.</p>
         <p class="contact-meta">Based in Coeur d'Alene, Idaho · Happy to work remotely anywhere in the U.S.</p>
       </div>
     </section>
@@ -308,5 +309,32 @@
       <span><a href="https://github.com/Tyrel-Parker">GitHub</a> · <a href="https://linkedin.com/in/tyrel-parker">LinkedIn</a> · <a href="https://tyrelparker.dev">tyrelparker.dev</a></span>
     </div>
   </footer>
+  <dialog id="contact-dialog" aria-labelledby="contact-title">
+    <form id="contact-form" data-endpoint="https://api.radiantsoftware.dev" novalidate>
+      <div class="dialog-head">
+        <h2 id="contact-title">Tell me what's going on</h2>
+        <button type="button" class="dialog-close" data-close aria-label="Close">×</button>
+      </div>
+      <p class="dialog-lede">A few sentences is plenty. I'll reply within one business day to set up a free 30-minute chat.</p>
+      <label for="cf-name">Your name</label>
+      <input id="cf-name" name="name" autocomplete="name" maxlength="100" required>
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+      <label for="cf-org">Organization <span class="optional">(optional)</span></label>
+      <input id="cf-org" name="organization" autocomplete="organization" maxlength="150">
+      <label for="cf-message">What would you like help with?</label>
+      <textarea id="cf-message" name="message" rows="5" maxlength="5000" required></textarea>
+      <div class="hp" aria-hidden="true"><label for="cf-website">Leave this empty</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="auto"></div>
+      <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn" id="cf-submit">Send message</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="contact.js"></script>
 </body>
 </html>

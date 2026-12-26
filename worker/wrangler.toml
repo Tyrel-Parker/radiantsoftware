@@ -1,0 +1,20 @@
+# Contact form backend for radiantsoftware.dev.
+# Deploy: npx wrangler deploy   (see ../README.md, "Contact form")
+name = "radiant-contact"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Served at https://api.radiantsoftware.dev (Cloudflare creates the DNS record).
+routes = [{ pattern = "api.radiantsoftware.dev", custom_domain = true }]
+
+# Email Routing "send email" binding. It can only deliver to verified
+# Email Routing destination addresses on this Cloudflare account.
+send_email = [{ name = "MAILER" }]
+
+[vars]
+FROM_ADDRESS = "contact@radiantsoftware.dev"
+ALLOWED_ORIGINS = "https://radiantsoftware.dev,https://www.radiantsoftware.dev,https://tyrel-parker.github.io,http://localhost:8000"
+
+# Secrets (kept out of this public repo):
+#   npx wrangler secret put TURNSTILE_SECRET   # from the Turnstile widget settings
+#   npx wrangler secret put DESTINATION        # your verified inbox, e.g. the Gmail address
