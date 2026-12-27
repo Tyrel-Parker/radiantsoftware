@@ -75,7 +75,7 @@ moves. For local testing with the test site key, use the Turnstile test secret
 
 ## Before launch
 - [ ] Add the Newby-ginnings quote (commented-out `<figure class="quote">` block in the story section)
-- [x] Confirm care plan prices, carry-over caps and the $1,800 example (deposit lives in the contract, not the site)
+- [x] Confirm care plan prices, carry-over caps and the $1,200 example (deposit lives in the contract, not the site)
 - [ ] Send a test email to contact@radiantsoftware.dev
 - [x] Replace the Turnstile test site key, deploy the Worker, and send a test through the form (delivered, Reply-To works)
 - [ ] Re-add `radiantsoftware.dev` in Settings → Pages (recreates `CNAME`), wait for the certificate, tick Enforce HTTPS
